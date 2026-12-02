@@ -21,10 +21,10 @@ namespace LAB11
 
             Label labelTitle = new Label();
             labelTitle.Text = "МОИ ЗАМЕТКИ";
-            labelTitle.AutoSize = true;                                              //как по центру
+            labelTitle.Dock = DockStyle.Fill;
+            labelTitle.TextAlign = ContentAlignment.MiddleCenter;
             labelTitle.Font = new Font("Arial", 16, FontStyle.Bold);
-            labelTitle.Anchor = AnchorStyles.None;
-            
+
             panelTop.Controls.Add(labelTitle);
             this.Controls.Add(panelTop);
 
@@ -36,14 +36,15 @@ namespace LAB11
             Label labelStatus = new Label();
             labelStatus.Text = "Готово";
             labelStatus.Dock = DockStyle.Fill;  
-            labelStatus.TextAlign = ContentAlignment.MiddleCenter;                        // Выравнивает текст ровно по центру
+            labelStatus.TextAlign = ContentAlignment.MiddleCenter;                        
 
             panelBottom.Controls.Add(labelStatus);
             this.Controls.Add(panelBottom);
 
             SplitContainer split = new SplitContainer();
             split.Dock = DockStyle.Fill;
-            split.SplitterDistance = 100;                                               //дипсик load
+            split.Panel1MinSize = 120;  
+            split.Panel2MinSize = 300;
 
             Label listTitle = new Label();
             listTitle.Text = "Список заметок";
@@ -57,14 +58,10 @@ namespace LAB11
             list.Items.Add("Учёба");
             list.Items.Add("Идеи");
 
-            List<string> notes = new List<string>();
+            List<string> notes = new List<string>() { "", "", "" };
 
-            notes.Add("");
-            notes.Add(""); 
-            notes.Add("");
-
-            split.Panel1.Controls.Add(listTitle);               //от чегоо зависит порядок добавления
             split.Panel1.Controls.Add(list);
+            split.Panel1.Controls.Add(listTitle);
 
             TabControl tabs = new TabControl();
             tabs.Dock = DockStyle.Fill;
@@ -75,19 +72,19 @@ namespace LAB11
             Label noteTitle = new Label();
             noteTitle.Text = "Текст заметки";
             noteTitle.Dock = DockStyle.Top;
-            noteTitle.Height = 40;
+            noteTitle.Height = 30;
 
             GroupBox group = new GroupBox();
             group.Dock = DockStyle.Fill;
             group.Text = "";
 
             TextBox textBox = new TextBox();
-            textBox.Multiline = true;                               //чтобы было без
+            textBox.Multiline = true;                               
             textBox.Dock = DockStyle.Fill;
 
             group.Controls.Add(textBox);
 
-            list.SelectedIndexChanged += (sender, e) =>                         //!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            list.SelectedIndexChanged += (sender, e) =>                         
             {
                 if (list.SelectedIndex >= 0)
                 {
@@ -115,10 +112,11 @@ namespace LAB11
             page1.Controls.Add(group);
 
             Label about = new Label();
-            about.Text = "Приложение для создания заметок";
+            about.Text = "Приложение для создания заметок\nРазработчик: Ушко Е.С.";
             about.Dock = DockStyle.Fill;
-            about.TextAlign = ContentAlignment.MiddleLeft;                               //подробнее
-            about.Font = new Font("Arial", 14, FontStyle.Regular);
+            about.TextAlign = ContentAlignment.TopLeft;
+            about.Padding = new Padding(20);                              
+            about.Font = new Font("Arial", 11, FontStyle.Regular);
 
             page2.Controls.Add(about);
 
@@ -153,10 +151,11 @@ namespace LAB11
                 labelStatus.Text = "Поле очищено";                  
             };
 
-            this.Controls.Add(panelBottom);
-            this.Controls.Add(panelTop);
             this.Controls.Add(split);
-
+            this.Controls.Add(panelTop);
+            this.Controls.Add(panelBottom);
+            
+           
         }
     }
 }
